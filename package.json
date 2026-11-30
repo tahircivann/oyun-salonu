@@ -1,0 +1,21 @@
+{
+  "name": "oyun-salonu",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "concurrently -n sunucu,web -c yellow,cyan \"npm run dev -w @salon/server\" \"npm run dev -w @salon/web\"",
+    "build": "npm run build -w @salon/web",
+    "start": "npm run build && npm run start -w @salon/server"
+  },
+  "overrides": {
+    "@types/three": "0.169.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
